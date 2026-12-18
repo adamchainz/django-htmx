@@ -13,8 +13,10 @@ htmax-4.min.js.
 from __future__ import annotations
 
 import argparse
+import json
 import subprocess
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 # Extensions are keyed by their htmx 4 names, as bundled in the htmx.org
 # package and downloaded with the same version as htmx itself.
@@ -37,6 +39,45 @@ EXTENSIONS: dict[str, tuple[str, str] | None] = {
 }
 
 static_dir = Path(__file__).parent.resolve() / "src/django_htmx/static/django_htmx/"
+manifest_path = static_dir.parent.parent / "htmx-vendor.json"
+
+
+def vendored_assets(version: str) -> dict[str, dict[str, str]]:
+    """Map installed asset paths to their npm package provenance."""
+    major = version.split(".")[0]
+    assets: dict[str, dict[str, str]] = {}
+
+    def add(destination: str, package: str, release: str, asset: str) -> None:
+        assets[destination] = {
+            "package": package,
+            "version": release,
+            "license": "0BSD",
+            "source": f"https://unpkg.com/{package}@{release}/dist/{asset}",
+        }
+
+    for suffix in ("", ".min"):
+        add(f"htmx-{major}{suffix}.js", "htmx.org", version, f"htmx{suffix}.js")
+        if major == "2":
+            for name, source in EXTENSIONS.items():
+                if source is not None:
+                    package, release = source
+                    add(
+                        f"ext/{name}-2{suffix}.js",
+                        f"htmx-ext-{package}",
+                        release,
+                        f"{package}{suffix}.js",
+                    )
+        else:
+            add(f"htmax-4{suffix}.js", "htmx.org", version, f"htmax{suffix}.js")
+            for name in EXTENSIONS:
+                add(
+                    f"ext/{name}-4{suffix}.js",
+                    "htmx.org",
+                    version,
+                    f"ext/{name}{suffix}.js",
+                )
+
+    return assets
 
 
 def main() -> int:
@@ -46,37 +87,25 @@ def main() -> int:
     major = args.version.split(".")[0]
     if major not in ("2", "4"):
         parser.error(f"Unsupported htmx major version: {major}")
-    # Per: https://htmx.org/docs/#installing
-    download_file(
-        f"https://unpkg.com/htmx.org@{args.version}/dist/htmx.js",
-        static_dir / f"htmx-{major}.js",
+
+    # Refresh only the downloaded major, preserving the other one's provenance.
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    assets = vendored_assets(args.version)
+    # Stage every download before replacing any packaged asset. A failed
+    # download must not leave new bytes with the old provenance.
+    with TemporaryDirectory(dir=static_dir) as stage:
+        staging_path = Path(stage)
+        for name, asset in assets.items():
+            temporary_asset = staging_path / name
+            temporary_asset.parent.mkdir(parents=True, exist_ok=True)
+            download_file(asset["source"], temporary_asset)
+        for name in assets:
+            (staging_path / name).replace(static_dir / name)
+
+    manifest[major] = assets
+    manifest_path.write_text(
+        json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
-    download_file(
-        f"https://unpkg.com/htmx.org@{args.version}/dist/htmx.min.js",
-        static_dir / f"htmx-{major}.min.js",
-    )
-    if major == "2":
-        for name, htmx_2_source in EXTENSIONS.items():
-            if htmx_2_source is None:
-                continue
-            htmx_2_name, htmx_2_version = htmx_2_source
-            for suffix in ("", ".min"):
-                download_file(
-                    f"https://unpkg.com/htmx-ext-{htmx_2_name}@{htmx_2_version}/dist/{htmx_2_name}{suffix}.js",
-                    static_dir / f"ext/{name}-2{suffix}.js",
-                )
-    else:
-        for suffix in ("", ".min"):
-            download_file(
-                f"https://unpkg.com/htmx.org@{args.version}/dist/htmax{suffix}.js",
-                static_dir / f"htmax-4{suffix}.js",
-            )
-        for name in EXTENSIONS:
-            for suffix in ("", ".min"):
-                download_file(
-                    f"https://unpkg.com/htmx.org@{args.version}/dist/ext/{name}{suffix}.js",
-                    static_dir / f"ext/{name}-4{suffix}.js",
-                )
     print("✅")
     return 0
 
