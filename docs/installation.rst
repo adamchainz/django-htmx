@@ -64,3 +64,11 @@ Installation
    .. note::
 
       For htmx version 4, use ``hx-headers:inherited`` instead of ``hx-headers`` on the ``<body>`` tag.
+
+Vendored htmx provenance
+-----------------------
+
+The installed ``django_htmx/htmx-vendor.json`` records the SPDX license identifier,
+npm package and version, and download URL for every bundled third-party htmx script.
+Paths are relative to ``static/django_htmx/``, grouped by htmx major version.
+Running ``download_htmx.py`` refreshes only the downloaded major's entries.
