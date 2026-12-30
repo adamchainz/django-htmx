@@ -1,0 +1,234 @@
+{
+  "2": {
+    "ext/hx-head-2.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-head-support",
+      "source": "https://unpkg.com/htmx-ext-head-support@2.0.5/dist/head-support.js",
+      "version": "2.0.5"
+    },
+    "ext/hx-head-2.min.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-head-support",
+      "source": "https://unpkg.com/htmx-ext-head-support@2.0.5/dist/head-support.min.js",
+      "version": "2.0.5"
+    },
+    "ext/hx-preload-2.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-preload",
+      "source": "https://unpkg.com/htmx-ext-preload@2.1.2/dist/preload.js",
+      "version": "2.1.2"
+    },
+    "ext/hx-preload-2.min.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-preload",
+      "source": "https://unpkg.com/htmx-ext-preload@2.1.2/dist/preload.min.js",
+      "version": "2.1.2"
+    },
+    "ext/hx-sse-2.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-sse",
+      "source": "https://unpkg.com/htmx-ext-sse@2.2.4/dist/sse.js",
+      "version": "2.2.4"
+    },
+    "ext/hx-sse-2.min.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-sse",
+      "source": "https://unpkg.com/htmx-ext-sse@2.2.4/dist/sse.min.js",
+      "version": "2.2.4"
+    },
+    "ext/hx-ws-2.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-ws",
+      "source": "https://unpkg.com/htmx-ext-ws@2.0.4/dist/ws.js",
+      "version": "2.0.4"
+    },
+    "ext/hx-ws-2.min.js": {
+      "license": "0BSD",
+      "package": "htmx-ext-ws",
+      "source": "https://unpkg.com/htmx-ext-ws@2.0.4/dist/ws.min.js",
+      "version": "2.0.4"
+    },
+    "htmx-2.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@2.0.10/dist/htmx.js",
+      "version": "2.0.10"
+    },
+    "htmx-2.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@2.0.10/dist/htmx.min.js",
+      "version": "2.0.10"
+    }
+  },
+  "4": {
+    "ext/htmx-2-compat-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/htmx-2-compat.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/htmx-2-compat-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/htmx-2-compat.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-browser-indicator-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-browser-indicator.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-browser-indicator-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-browser-indicator.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-download-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-download.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-download-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-download.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-head-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-head.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-head-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-head.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-optimistic-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-optimistic.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-optimistic-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-optimistic.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-preload-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-preload.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-preload-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-preload.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-prompt-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-prompt.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-prompt-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-prompt.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-ptag-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-ptag.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-ptag-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-ptag.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-sse-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-sse.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-sse-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-sse.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-targets-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-targets.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-targets-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-targets.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-upsert-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-upsert.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-upsert-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-upsert.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-ws-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-ws.js",
+      "version": "4.0.0-beta6"
+    },
+    "ext/hx-ws-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/ext/hx-ws.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "htmax-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/htmax.js",
+      "version": "4.0.0-beta6"
+    },
+    "htmax-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/htmax.min.js",
+      "version": "4.0.0-beta6"
+    },
+    "htmx-4.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/htmx.js",
+      "version": "4.0.0-beta6"
+    },
+    "htmx-4.min.js": {
+      "license": "0BSD",
+      "package": "htmx.org",
+      "source": "https://unpkg.com/htmx.org@4.0.0-beta6/dist/htmx.min.js",
+      "version": "4.0.0-beta6"
+    }
+  }
+}
