@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Callable
 from functools import wraps
 from typing import Any, Literal, TypeVar, cast
@@ -202,11 +203,24 @@ def trigger_client_event(
         )
 
     if header in response:
-        value = response[header]
-        try:
-            data = json.loads(value)
-        except json.JSONDecodeError as exc:
-            raise ValueError(f"{header!r} value should be valid JSON.") from exc
+        value = response[header].strip()
+        if not value:
+            data: dict[str, Any] = {}
+        elif value.startswith("{"):
+            try:
+                data = json.loads(value)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{header!r} value should be valid JSON.") from exc
+        else:
+            # htmx also allows plain event names, comma-separated for
+            # multiple events, e.g. "myEvent" or "event1, event2".
+            event_names = [event_name.strip() for event_name in value.split(",")]
+            if not all(
+                re.fullmatch(r"[^\s{},\"\[\]]+", event_name)
+                for event_name in event_names
+            ):
+                raise ValueError(f"{header!r} value should be valid JSON.")
+            data = {event_name: {} for event_name in event_names}
         data[name] = params
     else:
         data = {name: params}

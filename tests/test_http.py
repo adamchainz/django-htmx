@@ -289,6 +289,44 @@ class TriggerClientEventTests(SimpleTestCase):
 
         assert exinfo.value.args == ("'HX-Trigger' value should be valid JSON.",)
 
+    def test_fail_header_there_not_json_object(self):
+        response = HttpResponse()
+        response["HX-Trigger"] = '["showMessage"]'
+
+        with pytest.raises(ValueError) as exinfo:
+            trigger_client_event(response, "custom-event", {})
+
+        assert exinfo.value.args == ("'HX-Trigger' value should be valid JSON.",)
+
+    def test_success_existing_plain_event_name(self):
+        response = HttpResponse()
+        response["HX-Trigger"] = "showMessage"
+
+        result = trigger_client_event(response, "showConfetti", {"colours": ["purple"]})
+
+        assert result is response
+        assert response["HX-Trigger"] == (
+            '{"showMessage": {}, "showConfetti": {"colours": ["purple"]}}'
+        )
+
+    def test_success_existing_plain_event_names(self):
+        response = HttpResponse()
+        response["HX-Trigger"] = "showMessage, showBanner"
+
+        trigger_client_event(response, "showConfetti")
+
+        assert response["HX-Trigger"] == (
+            '{"showMessage": {}, "showBanner": {}, "showConfetti": {}}'
+        )
+
+    def test_success_existing_empty_header(self):
+        response = HttpResponse()
+        response["HX-Trigger"] = ""
+
+        trigger_client_event(response, "showConfetti")
+
+        assert response["HX-Trigger"] == '{"showConfetti": {}}'
+
     def test_success(self):
         response = HttpResponse()
 
