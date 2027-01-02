@@ -11,6 +11,8 @@ Unreleased
 
 * Fix handling of a malformed ``HX-Current-Url`` header to not crash when given an incorrect IPv6 literal host.
 
+* Fix :func:`.trigger_client_event` to preserve existing plain event names in the ``HX-Trigger`` headers, such as ``HX-Trigger: myEvent`` or ``HX-Trigger: event1, event2``, instead of raising ``ValueError``.
+
 1.29.0 (2026-08-06)
 -------------------
 
